@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REEKWEORTH Exam Portal | Reekworth High School</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, Helvetica, sans-serif; }
+body { background:#f4f6fb; color:#222; overflow-x:hidden; }
+a { text-decoration:none; }
+@keyframes fadeDown { from { opacity:0; transform:translateY(-15px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes floatPulse { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+.animate-down { animation:fadeDown .6s ease both; }
+.animate-up { animation:fadeUp .7s ease both; }
+.topbar { background:#0a1a3a; color:#fff; display:flex; justify-content:space-between; padding:9px 5%; font-size:13px; flex-wrap:wrap; gap:5px; }
+.topbar a { color:#ffcc00; font-weight:bold; }
+.main-header { background:#fff; box-shadow:0 2px 12px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
+.header-inner { max-width:1100px; margin:auto; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.logo-area { display:flex; align-items:center; gap:12px; }
+.school-logo { width:62px; height:62px; object-fit:cover; border-radius:50%; border:3px solid #ffcc00; background:#fff; animation:floatPulse 3s ease-in-out infinite; }
+.logo-fallback { width:62px; height:62px; background:#0f2a5c; color:#ffcc00; border-radius:50%; display:none; align-items:center; justify-content:center; font-size:28px; font-weight:900; border:3px solid #ffcc00; }
+.school-name h1 { font-size:22px; color:#0f2a5c; line-height:1.1; }
+.school-name p { font-size:13px; color:#00a99d; font-weight:bold; margin-top:2px; }
+.main-nav { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+.main-nav a { color:#0f2a5c; font-weight:bold; font-size:14px; padding:6px 2px; }
+.main-nav a:hover { color:#00a99d; }
+.main-nav a.active { color:#00a99d; border-bottom:2px solid #00a99d; }
+.btn-login { background:#0f2a5c !important; color:#fff !important; padding:10px 18px !important; border-radius:25px; box-shadow:0 4px 12px rgba(15,42,92,.25); }
+.btn-login:active { transform:scale(.96); }
+.hero { background:linear-gradient(135deg,#0f2a5c 0%, #143d85 60%, #00a99d 130%); color:#fff; text-align:center; padding:48px 20px 36px; }
+.hero h2 { font-size:30px; margin-bottom:10px; }
+.hero p { color:#dbe6ff; line-height:1.6; font-size:15px; }
+.hero-stats { display:flex; justify-content:center; gap:14px; margin-top:22px; flex-wrap:wrap; }
+.hero-stats div { background:rgba(255,255,255,0.14); padding:13px 24px; border-radius:12px; text-align:center; border:1px solid rgba(255,255,255,0.2); }
+.hero-stats strong { display:block; font-size:22px; color:#ffcc00; }
+.hero-stats span { font-size:12px; }
+.container { max-width:1100px; margin:auto; padding:26px 20px; }
+.section-title { color:#0f2a5c; margin-bottom:18px; font-size:22px; }
+.subjects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+.subject-card { background:#fff; padding:20px; border-radius:16px; color:#222; box-shadow:0 3px 14px rgba(0,0,0,0.06); border-top:5px solid #00a99d; display:block; transition:.25s; }
+.subject-card:hover { transform:translateY(-6px); box-shadow:0 10px 22px rgba(0,0,0,0.12); }
+.subject-card.cs { border-top-color:#0f2a5c; }
+.subject-card.english { border-top-color:#00a99d; }
+.subject-card.science { border-top-color:#7b1fa2; }
+.subject-card.physics { border-top-color:#f5a623; }
+.subject-card.agric { border-top-color:#2e9e4f; }
+.subject-card.geo { border-top-color:#2d9cdb; }
+.subject-card.history { border-top-color:#8b4513; }
+.subject-card.frs { border-top-color:#6a5acd; }
+.subject-card.heritage { border-top-color:#c1272d; }
+.subject-card.accounts { border-top-color:#333; }
+.subject-card.business { border-top-color:#ff6b00; }
+.subject-card.econ { border-top-color:#009688; }
+.subject-card.tourism { border-top-color:#00bcd4; }
+.subject-card.shona { border-top-color:#e91e63; }
+.subject-card .icon { font-size:36px; margin-bottom:10px; }
+.subject-card h3 { color:#0f2a5c; margin-bottom:6px; }
+.subject-card p { font-size:13px; color:#666; line-height:1.5; margin-bottom:12px; }
+.badge { background:#e6f7e6; color:#1a7a1a; font-size:12px; font-weight:bold; padding:5px 11px; border-radius:20px; display:inline-block; }
+.badge.coming { background:#fff3cd; color:#856404; }
+.start-btn { display:block; margin-top:14px; color:#0f2a5c; font-weight:bold; font-size:14px; }
+.subjects-launcher { background:#fff; border-radius:16px; padding:28px 20px; text-align:center; box-shadow:0 4px 16px rgba(0,0,0,.06); border:1px solid #eef1f8; }
+.subjects-launcher h2 { color:#0f2a5c; font-size:24px; margin-bottom:6px; }
+.subjects-launcher p { color:#666; font-size:14px; margin-bottom:16px; }
+.subjects-btn { background:#0f2a5c; color:#fff; border:none; padding:15px 28px; font-size:17px; font-weight:bold; border-radius:30px; cursor:pointer; box-shadow:0 6px 18px rgba(15,42,92,.3); display:inline-flex; align-items:center; gap:10px; }
+.subjects-btn:active { transform:scale(.96); }
+.subjects-btn span#subjectsCount { background:#ffcc00; color:#0f2a5c; font-size:12px; padding:4px 10px; border-radius:20px; }
+.quick-stats { margin-top:14px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; font-size:13px; color:#666; }
+.subjects-panel { background:#fff; border-radius:16px; padding:20px; margin-top:18px; box-shadow:0 6px 22px rgba(0,0,0,.08); animation:fadeUp .4s ease both; }
+.panel-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+.close-btn { background:#f1f3f8; border:none; padding:8px 14px; border-radius:20px; font-weight:bold; cursor:pointer; }
+.search-box { width:100%; padding:13px 16px; border:2px solid #e5e9f2; border-radius:12px; font-size:15px; margin-bottom:16px; outline:none; }
+.search-box:focus { border-color:#0f2a5c; }
+.how-it-works { background:#fff; border-radius:16px; margin-top:6px; box-shadow:0 3px 14px rgba(0,0,0,0.05); }
+.steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:18px; }
+.steps div { text-align:center; }
+.steps span { width:44px; height:44px; background:#0f2a5c; color:#ffcc00; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; font-weight:900; margin-bottom:9px; }
+.steps h4 { color:#0f2a5c; margin-bottom:4px; }
+.steps p { font-size:13px; color:#666; }
+.main-footer { background:#0a1a3a; color:#fff; margin-top:30px; }
+.footer-inner { max-width:1100px; margin:auto; padding:30px 20px; display:grid; grid-template-columns:2fr 1fr 1fr; gap:22px; }
+.footer-logo { width:52px; height:52px; border-radius:50%; object-fit:cover; background:#fff; padding:2px; border:2px solid #ffcc00; }
+.footer-left h3 { margin:10px 0 4px; color:#ffcc00; font-size:16px; }
+.footer-left p, .footer-contact p { font-size:13px; color:#cbd5e1; line-height:1.7; }
+.footer-links h4, .footer-contact h4 { margin-bottom:11px; }
+.footer-links a { display:block; color:#cbd5e1; font-size:13px; margin-bottom:8px; }
+.footer-links a:hover { color:#ffcc00; }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.15); text-align:center; padding:16px 20px; font-size:13px; line-height:1.7; }
+.footer-bottom strong { color:#ffcc00; }
+.whatsapp-float { position:fixed; bottom:18px; right:18px; background:#25D366; color:#fff; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; box-shadow:0 6px 18px rgba(0,0,0,.25); z-index:999; animation:floatPulse 2.5s infinite; }
+@media (max-width:650px) {
+  .topbar { justify-content:center; text-align:center; font-size:12px; }
+  .header-inner { justify-content:center; text-align:center; padding:14px 14px; }
+  .logo-area { flex-direction:column; justify-content:center; text-align:center; gap:6px; }
+  .school-name h1 { font-size:19px; }
+  .main-nav { justify-content:center; width:100%; gap:12px; border-top:1px solid #eee; padding-top:10px; }
+  .hero { padding:34px 16px 28px; }
+  .hero h2 { font-size:23px; line-height:1.3; }
+  .hero p { font-size:14px; }
+  .hero-stats div { padding:10px 16px; flex:1; min-width:95px; }
+  .container { padding:20px 14px; }
+  .section-title { font-size:19px; text-align:center; }
+  .subjects-grid { grid-template-columns:1fr; }
+  .subject-card:active { transform:scale(.98); }
+  .steps { grid-template-columns:1fr 1fr; }
+  .footer-inner { grid-template-columns:1fr; text-align:center; }
+  .footer-left, .footer-links, .footer-contact { display:flex; flex-direction:column; align-items:center; }
+  .subjects-launcher { padding:22px 14px; }
+  .subjects-btn { width:100%; justify-content:center; padding:16px; }
+  .subjects-panel { padding:14px; }
+  .panel-head { flex-direction:column; align-items:flex-start; }
+  .close-btn { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar animate-down">
+  <span>📍 Reekworth High School</span>
+  <span>📞 <a href="tel:+263774512224">0774 512 224</a> &nbsp; | &nbsp; ✉️ info@reekworth.ac.zw</span>
+</div>
+
+<header class="main-header animate-down">
+  <div class="header-inner">
+    <div class="logo-area">
+     <img src="logo.jpeg" alt="Reekworth High School Logo" class="school-logo" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex'">
+
+     <div id="logo-fallback" class="logo-fallback">R</div>
+      <div class="school-name">
+        <h1>REEKWEORTH HIGH SCHOOL</h1>
+        <p>Exam Portal • Learn • Excel • Achieve</p>
+      </div>
+    </div>
+   <nav class="main-nav">
+  <a href="index.html" class="active">Subjects</a>
+  <a href="admin.html">Teacher</a>
+  <a href="results.html">Results</a>
+  <a href="login.html" class="btn-login">Login</a>
+</nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h2 class="animate-up">Welcome to Reekworth Exam Portal</h2>
+  <p class="animate-up">Take Computer Science Quizzes, Exams & Structured Questions Online.<br>Instant marking for MCQ, teacher marking for structured questions.</p>
+  <div class="hero-stats animate-up">
+    <div><strong>25</strong><span>Questions Per Quiz</span></div>
+    <div><strong>25</strong><span>Marks</span></div>
+    <div><strong>Instant</strong><span>Results</span></div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="subjects-launcher animate-up">
+    <h2>Find Your Exam</h2>
+    <p>All subjects in one place. Tap below to open the panel.</p>
+    <button id="openSubjectsBtn" class="subjects-btn" onclick="toggleSubjects()">📚 Subjects <span id="subjectsCount">14 Subjects</span> <span id="arrowIcon">▼</span></button>
+    <div class="quick-stats">
+      <span>✅ Computer Science: <b>5 Exams Live</b></span>
+      <span>🕒 Others: <b>Coming Soon</b></span>
+    </div>
+  </div>
+
+  <div id="subjectsPanel" class="subjects-panel" style="display:none;">
+    <div class="panel-head">
+      <h2 class="section-title" style="margin:0;">Choose Your Subject</h2>
+      <button class="close-btn" onclick="toggleSubjects()">✕ Close</button>
+    </div>
+    <input type="text" id="subjectSearch" placeholder="🔍 Search subject... e.g. Physics, Shona, Accounts" onkeyup="filterSubjects()" class="search-box">
+    <div class="subjects-grid" id="subjects-grid">
+      <a href="/exam.html?subject=computer-science" class="subject-card cs" data-name="computer science"><div class="icon">💻</div><h3>Computer Science</h3><p>Form 1 - 4 • Binary, Hardware, Software, Networks</p><span class="badge">5 Exams Available</span><span class="start-btn">Start Exam →</span></a>
+      <a href="/exam.html?subject=physics" class="subject-card physics" data-name="physics"><div class="icon">⚡</div><h3>Physics</h3><p>Form 1 - 4 • Forces, Electricity, Waves, Energy</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=agriculture" class="subject-card agric" data-name="agriculture"><div class="icon">🌾</div><h3>Agriculture</h3><p>Form 1 - 4 • Crops, Livestock, Soil, Farm Management</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=geography" class="subject-card geo" data-name="geography"><div class="icon">🌍</div><h3>Geography</h3><p>Form 1 - 4 • Maps, Climate, Population, Environment</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=history" class="subject-card history" data-name="history"><div class="icon">🏛️</div><h3>History</h3><p>Form 1 - 4 • Zimbabwe History, World History</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=english" class="subject-card english" data-name="english"><div class="icon">📚</div><h3>English</h3><p>Form 1 - 4 • Comprehension, Grammar, Composition</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=frs" class="subject-card frs" data-name="frs family religious studies"><div class="icon">🙏</div><h3>FRS</h3><p>Form 1 - 4 • Family & Religious Studies</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=heritage" class="subject-card heritage" data-name="heritage"><div class="icon">🇿🇼</div><h3>Heritage Studies</h3><p>Form 1 - 4 • Culture, Identity, Heritage</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=accounts" class="subject-card accounts" data-name="accounts accounting"><div class="icon">🧾</div><h3>Accounts</h3><p>Form 1 - 4 • Bookkeeping, Ledgers, Final Accounts</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=business-studies" class="subject-card business" data-name="business studies"><div class="icon">💼</div><h3>Business Studies</h3><p>Form 1 - 4 • Business, Marketing, Finance</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=economics" class="subject-card econ" data-name="economics"><div class="icon">📈</div><h3>Economics</h3><p>Form 1 - 4 • Demand, Supply, Markets, Economy</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=travel-tourism" class="subject-card tourism" data-name="travel tourism travelling"><div class="icon">✈️</div><h3>Travel & Tourism</h3><p>Form 1 - 4 • Tourism, Travel, Hospitality</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=combined-science" class="subject-card science" data-name="combined science"><div class="icon">🔬</div><h3>Combined Science</h3><p>Form 1 - 4 • Biology, Chemistry, Physics</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+      <a href="/exam.html?subject=shona" class="subject-card shona" data-name="shona"><div class="icon">🗣️</div><h3>Shona</h3><p>Form 1 - 4 • ChiShona, Tsika, Literature</p><span class="badge coming">Coming Soon</span><span class="start-btn">View Exams →</span></a>
+    </div>
+    <p id="noResult" style="display:none; text-align:center; padding:20px; color:#666;">No subject found. Try another name.</p>
+  </div>
+</main>
+
+<script>
+function toggleSubjects(){
+  var panel = document.getElementById('subjectsPanel');
+  var arrow = document.getElementById('arrowIcon');
+  if(panel.style.display === 'none'){ panel.style.display = 'block'; arrow.textContent = '▲'; panel.scrollIntoView({behavior:'smooth'}); }
+  else { panel.style.display = 'none'; arrow.textContent = '▼'; }
+}
+function filterSubjects(){
+  var input = document.getElementById('subjectSearch').value.toLowerCase();
+  var cards = document.querySelectorAll('.subject-card');
+  var found = 0;
+  cards.forEach(function(card){
+    var name = card.getAttribute('data-name');
+    if(name.includes(input)){ card.style.display='block'; found++; } else { card.style.display='none'; }
+  });
+  document.getElementById('noResult').style.display = found === 0 ? 'block' : 'none';
+}
+</script>
+
+<section class="how-it-works container animate-up">
+  <h2 class="section-title">How It Works</h2>
+  <div class="steps">
+    <div><span>1</span><h4>Choose Subject</h4><p>Pick your subject and exam</p></div>
+    <div><span>2</span><h4>Answer Questions</h4><p>MCQ + Structured questions</p></div>
+    <div><span>3</span><h4>Submit</h4><p>Get MCQ score instantly</p></div>
+    <div><span>4</span><h4>Teacher Marking</h4><p>Teacher marks structured + adds comment</p></div>
+  </div>
+</section>
+
+<footer class="main-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <img src="/logo.jpeg" alt="Logo" class="footer-logo" onerror="this.style.display='none'">
+      <h3>REEKWEORTH HIGH SCHOOL</h3>
+      <p>Excellence in Education • Discipline • Hard Work</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a rel="" href="/">Subjects</a>
+      <a rel="" href="/admin.html">Teacher Portal</a>
+      <a rel=""  href="/results.html">Results</a>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>Reekworth High School</p>
+      <p>📞 0774 512 224</p>
+      <p>✉️ info@reekworth.ac.zw</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Reekworth High School. All Rights Reserved.</p>
+    <p>Designed by <strong>Gengo Digital and Technical Solutions</strong> | +263 773 790 748</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/263774512224" class="whatsapp-float" target="_blank">💬</a>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

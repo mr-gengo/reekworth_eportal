@@ -1,0 +1,41 @@
+REEKWEORTH HIGH SCHOOL
+Timed Computer Studies Exam
+
+Requirements
+Python 3 on the teacher's computer.
+
+Start
+1. Put reekweorth-exam-server.py in a folder on the teacher's computer.
+2. Open PowerShell in that folder.
+3. Run
+   py reekweorth-exam-server.py
+4. Open http://localhost:8000 on the teacher's computer.
+5. On the same school network, learners open http://TEACHER-IP:8000
+   Replace TEACHER-IP with the teacher computer's local IPv4 address.
+   Run ipconfig in PowerShell to find it. The school firewall must allow
+   incoming connections on port 8000 for the private network.
+
+If py is unavailable, try python instead.
+Keep the server running during the exam. Share the browser address with
+learners. Keep the Python file and database on the teacher's computer.
+
+Exam rules
+The 60-second timer begins when Start exam is selected.
+Each email can start one attempt. Answers are saved on the server.
+The server rejects answers after the deadline. Unanswered items score zero.
+Reloading the same browser resumes the active attempt or displays its result.
+Email addresses are not verified. A learner can enter a different address
+or claim another person's address. Use school-managed authentication if
+verified identity is required. This simple server is for a trusted local
+network. Use a properly secured HTTPS hosting setup for internet access.
+
+Results
+After the exam, run
+   py reekweorth-exam-server.py --results
+To save results to a CSV file, run
+   py reekweorth-exam-server.py --results > exam-results.csv
+
+Attempts are stored in exam_attempts.sqlite3 beside the Python file.
+Keep this file to retain scores and enforce the one-attempt rule.
+For a new exam sitting, stop the server and archive the database before
+starting again with a fresh database.

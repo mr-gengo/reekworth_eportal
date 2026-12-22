@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign In | Reekworth Exam Portal</title>
+<link rel="stylesheet" href="/signin.css">
+<script src="/signin.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, Helvetica, sans-serif; }
+body { background:linear-gradient(180deg,#dbe9ff 0%, #eef4ff 55%, #d6e8ff 100%); min-height:100vh; padding:18px 14px 30px; }
+.logo-wrap { text-align:center; margin:14px 0 12px; }
+.logo-wrap img { width:110px; height:110px; object-fit:cover; border-radius:18px; background:#fff; padding:6px; box-shadow:0 8px 20px rgba(0,0,0,.1); }
+.logo-fallback { width:110px; height:110px; background:#0f2a5c; color:#ffcc00; border-radius:18px; display:none; align-items:center; justify-content:center; font-size:52px; font-weight:900; margin:auto; }
+.tagline { text-align:center; color:#0f2a5c; font-size:12px; letter-spacing:3px; font-weight:bold; margin-bottom:18px; text-transform:uppercase; }
+.card { background:#fff; max-width:440px; margin:auto; border-radius:28px; padding:28px 24px; box-shadow:0 14px 35px rgba(15,42,92,.15); }
+.card h1 { color:#0f2a5c; font-size:28px; line-height:1.15; margin-bottom:8px; }
+.card p.sub { color:#666; font-size:15px; line-height:1.5; margin-bottom:20px; }
+/* TOGGLE - STAFF / LEARNER */
+.toggle { background:#f1f3f8; border-radius:20px; padding:6px; display:flex; margin-bottom:22px; }
+.toggle button { flex:1; border:none; padding:14px; border-radius:16px; font-size:16px; font-weight:bold; cursor:pointer; background:transparent; color:#555; display:flex; align-items:center; justify-content:center; gap:8px; }
+.toggle button.active { background:#0f2a5c; color:#fff; box-shadow:0 6px 16px rgba(15,42,92,.3); }
+label { display:block; color:#0f2a5c; font-size:12px; letter-spacing:2px; font-weight:bold; margin:16px 0 8px; }
+.input-box { display:flex; align-items:center; gap:10px; border:1.5px solid #e5e9f2; border-radius:16px; padding:0 14px; }
+.input-box:focus-within { border-color:#0f2a5c; }
+.input-box span { font-size:18px; }
+.input-box input { border:none; outline:none; width:100%; padding:16px 0; font-size:16px; }
+.eye { cursor:pointer; border:none; background:none; font-size:18px; }
+.btn-sign { width:100%; background:#0f2a5c; color:#fff; border:none; padding:17px; border-radius:16px; font-size:17px; font-weight:bold; margin-top:22px; cursor:pointer; box-shadow:0 8px 20px rgba(15,42,92,.3); }
+.btn-sign:active { transform:scale(.98); }
+.secure { text-align:center; color:#5b7a9e; font-size:13px; margin-top:18px; }
+.demo { background:#fff8e1; border:1px solid #ffe082; border-radius:12px; padding:12px; font-size:13px; line-height:1.6; color:#555; margin-top:16px; text-align:center; }
+.demo b { color:#0f2a5c; }
+.footer { text-align:center; margin-top:20px; font-size:12px; color:#666; line-height:1.6; }
+.footer strong { color:#0f2a5c; }
+@media (max-width:480px){ .card { padding:24px 18px; border-radius:24px; } .card h1 { font-size:24px; } }
+</style>
+</head>
+<body>
+
+<div class="logo-wrap">
+  <img src="logo.jpeg" alt="Reekworth High School Logo" class="school-logo" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex'">
+<div id="logoFallback" class="logo-fallback">R</div>
+</div>
+<div class="tagline">AI-Powered Quiz & Learning Analytics</div>
+
+<div class="card">
+  <h1>Sign in to your portal</h1>
+  <p class="sub">Choose how you want to access quizzes, results and learning tools.</p>
+
+  <!-- TOGGLE -->
+  <div class="toggle">
+    <button id="staffBtn" class="active" onclick="setRole('staff')">🎓 Staff</button>
+    <button id="learnerBtn" onclick="setRole('learner')">📋 Learner</button>
+  </div>
+
+  <label id="userLabel">SCHOOL EMAIL OR USERNAME</label>
+  <div class="input-box">
+    <span>👤</span>
+    <input id="username" type="text" placeholder="your.name@reekworth.ac.zw">
+  </div>
+
+  <label>PASSWORD</label>
+  <div class="input-box">
+    <span>🔒</span>
+    <input id="password" type="password" placeholder="Enter your password">
+    <button class="eye" onclick="togglePass()">👁️</button>
+  </div>
+
+  <!-- LEARNER EXTRA FIELD - ONLY SHOWS FOR LEARNER -->
+  <div id="learnerExtra" style="display:none;">
+    <label>CLASS</label>
+    <div class="input-box"><span>🏫</span><input id="learnerClass" type="text" placeholder="e.g. Form 2A"></div>
+  </div>
+
+  <button class="btn-sign" id="signBtn" onclick="doLogin()">Sign In to Staff Workspace</button>
+
+  <div class="demo" id="demoBox">
+    <b>Demo Staff:</b> staff@reekworth.ac.zw / reekworth2026<br>
+    <b>Demo Learner:</b> patience@reekworth.ac.zw / 1234 • Class: Form 2A
+  </div>
+
+  <div class="secure">🛡️ Secure access • Reekworth High School</div>
+</div>
+
+<div class="footer">
+  <p>© 2026 Reekworth High School. All Rights Reserved.</p>
+  <p>Designed by <strong>Gengo Digital and Technical Solutions</strong> | +263 773 790 748</p>
+  <p>School: 0774 512 224</p>
+</div>
+
+<script>
+var role = 'staff';
+function setRole(r){
+  role = r;
+  document.getElementById('staffBtn').className = r==='staff' ? 'active' : '';
+  document.getElementById('learnerBtn').className = r==='learner' ? 'active' : '';
+  document.getElementById('learnerExtra').style.display = r==='learner' ? 'block' : 'none';
+  document.getElementById('userLabel').textContent = r==='learner' ? 'LEARNER NAME OR EMAIL' : 'SCHOOL EMAIL OR USERNAME';
+  document.getElementById('signBtn').textContent = r==='learner' ? 'Sign In to Learner Portal' : 'Sign In to Staff Workspace';
+  document.getElementById('username').placeholder = r==='learner' ? 'e.g. Patience Gutu' : 'your.name@reekworth.ac.zw';
+}
+function togglePass(){
+  var p = document.getElementById('password');
+  p.type = p.type === 'password' ? 'text' : 'password';
+}
+function doLogin(){
+  var u = document.getElementById('username').value.trim();
+  var p = document.getElementById('password').value.trim();
+  var cls = document.getElementById('learnerClass').value.trim();
+  if(!u || !p){ alert('Enter username and password'); return; }
+  if(role === 'staff'){
+    if(p === 'reekworth2026'){
+      localStorage.setItem('reek_user', JSON.stringify({role:'staff', name:u}));
+      window.location.href = '/admin.html';
+    } else alert('Wrong staff password. Demo: reekworth2026');
+  } else {
+    // LEARNER LOGIN - For now any learner can login with any password, we save their name + class
+    // Later we connect to Turso DB to check real learner accounts
+    if(!cls){ alert('Enter your class e.g. Form 2A'); return; }
+    localStorage.setItem('reek_user', JSON.stringify({role:'learner', name:u, className:cls}));
+    // Learner goes to Home with Subjects Panel OPEN
+    window.location.href = '/?learner=1';
+  }
+}
+</script>
+</body>
+</html>

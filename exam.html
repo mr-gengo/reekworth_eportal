@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose Topic | REEKWEORTH Exam Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== EXAM FORM - CLEAN THEME ===== */
+* { box-sizing:border-box; }
+body { background:#eef2f7 !important; color:#17243a; font-family:system-ui, Arial, sans-serif; line-height:1.5; }
+.exam-main { padding:22px 16px 40px; }
+.exam-wrap { max-width:850px; margin:auto; }
+.exam-card { background:#fff; border:1px solid #d5deea; border-radius:16px; padding:clamp(18px,4vw,32px); box-shadow:0 5px 18px #142b4a0c; margin-bottom:16px; }
+.exam-meta { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:.9rem; color:#435774; font-weight:600; }
+.track { height:9px; background:#e1e8f1; border-radius:10px; margin:12px 0 0; overflow:hidden; }
+#bar { height:100%; background:#176a62; width:0; transition:width .2s; }
+.q-card { background:#fff; border:1px solid #d5deea; border-radius:16px; padding:20px; margin-bottom:16px; box-shadow:0 5px 18px #142b4a0c; }
+.q-title { font-size:17px; font-weight:700; color:#142b4a; line-height:1.4; margin-bottom:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.q-title .badge { background:#e6f7e6; color:#1a7a1a; font-size:12px; font-weight:bold; padding:4px 10px; border-radius:20px; }
+.option-label { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fff; border:2px solid #e1e8f1; border-radius:12px; padding:14px 16px; margin-bottom:10px; cursor:pointer; font-size:16px; font-weight:600; color:#17243a; transition:.15s; }
+.option-label:hover { border-color:#142b4a; background:#f7f9fc; }
+.option-label:has(input:checked) { border-color:#176a62; background:#eaf6f4; }
+.option-label .opt-text { display:flex; gap:8px; align-items:center; }
+.option-label .opt-letter { font-weight:800; color:#142b4a; min-width:28px; }
+.option-label input[type="radio"] { appearance:none; -webkit-appearance:none; width:22px; height:22px; min-width:22px; border:2px solid #a8b8cc; border-radius:50%; display:grid; place-content:center; cursor:pointer; margin:0; background:#fff; }
+.option-label input[type="radio"]:checked { border-color:#176a62; }
+.option-label input[type="radio"]:checked::before { content:""; width:12px; height:12px; border-radius:50%; background:#176a62; }
+.option-label:has(input:checked) .opt-letter { color:#176a62; }
+.q-textarea { width:100%; min-height:110px; border:2px solid #e1e8f1; border-radius:12px; padding:14px; font-size:15px; font-family:inherit; outline:none; resize:vertical; }
+.q-textarea:focus { border-color:#142b4a; }
+.topic-row { border:1px solid #e6f7e6; background:#f6fff6; border-radius:12px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+.topic-row.soon { border-color:#eee; background:#fafafa; opacity:.7; }
+@media (max-width:600px){ .option-label { padding:13px 12px; font-size:15px; } .q-card { padding:16px 14px; } }
+</style>
+</head>
+<body data-page="exam">
+
+<div class="topbar animate-down">
+  <span>📍 Reekworth High School</span>
+  <span>📞 <a href="tel:+263774512224">0774 512 224</a> &nbsp; | &nbsp; ✉️ info@reekworth.ac.zw</span>
+</div>
+
+<header class="main-header animate-down">
+  <div class="header-inner">
+    <div class="logo-area">
+      <img src="logo.jpeg" alt="Reekworth Logo" class="school-logo" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex'">
+      <div id="logo-fallback" class="logo-fallback">R</div>
+      <div class="school-name"><h1>REEKWEORTH HIGH SCHOOL</h1><p>Exam Portal • Learn • Excel • Achieve</p></div>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html" class="active">Subjects</a>
+      <a href="admin.html">Teacher</a>
+      <a href="results.html">Results</a>
+      <a href="login.html" class="btn-login">Login</a>
+    </nav>
+  </div>
+</header>
+
+<div class="timer-box" id="timerBox" style="display:none;">⏰ TIME LEFT: <span id="timer">75:00</span> | 75 Minutes | Do NOT Refresh</div>
+
+<main class="exam-main"><div class="exam-wrap">
+
+  <!-- STEP 1: SUBJECT -->
+  <div id="stepSubject" class="exam-card animate-up">
+    <h2 style="color:#0f2a5c;">Step 1: Choose Subject</h2>
+    <p style="color:#666; font-size:14px; margin:6px 0 14px;">Pick a subject first. You will see only topics that exist for that subject.</p>
+    <label>Select Subject</label>
+    <select id="subjectSelect" onchange="onSubjectChange()">
+      <option value="">-- Choose Subject --</option>
+      <option value="Computer Science">💻 Computer Science</option>
+      <option value="Physics">⚡ Physics</option>
+      <option value="Agriculture">🌾 Agriculture</option>
+      <option value="Geography">🌍 Geography</option>
+      <option value="History">🏛️ History</option>
+      <option value="English">📚 English</option>
+      <option value="FRS">🙏 FRS</option>
+      <option value="Heritage Studies">🇿🇼 Heritage Studies</option>
+      <option value="Accounts">🧾 Accounts</option>
+      <option value="Business Studies">💼 Business Studies</option>
+      <option value="Economics">📈 Economics</option>
+      <option value="Travel & Tourism">✈️ Travel & Tourism</option>
+      <option value="Combined Science">🔬 Combined Science</option>
+      <option value="Shona">🗣️ Shona</option>
+    </select>
+    <div class="hint">Tip: If you came from Home page, subject is already selected for you.</div>
+  </div>
+
+  <!-- STEP 2: TOPIC -->
+  <div id="stepTopic" class="exam-card animate-up" style="display:none;">
+    <h2 style="color:#0f2a5c;">Step 2: Choose Topic - <span id="chosenSubjectName" style="color:#00a99d;"></span></h2>
+    <p style="color:#666; font-size:14px; margin:6px 0 14px;">Only topics with exams in the database will show. Others say Coming Soon.</p>
+    <div id="topicList"></div>
+    <button class="btn" style="background:#f1f3f8; margin-top:12px;" onclick="backToSubject()">← Back to Subjects</button>
+  </div>
+
+  <!-- STEP 3: START -->
+  <div id="startScreen" class="exam-card animate-up" style="display:none; text-align:center;">
+    <div style="font-size:52px;">📝</div>
+    <h2 id="examTitle" style="color:#0f2a5c; font-size:24px; margin:10px 0 6px;"></h2>
+    <p id="examMeta" style="color:#666; font-size:14px;"></p>
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:18px 0;">
+      <span class="badge" style="font-size:14px; padding:8px 16px;">⏰ 75 Minutes</span>
+      <span class="badge" id="examMarksBadge" style="font-size:14px; padding:8px 16px; background:#e3f2fd; color:#0f2a5c;"></span>
+      <span class="badge" style="font-size:14px; padding:8px 16px; background:#fff3cd; color:#856404;">✍️ MCQ + Structured</span>
+    </div>
+    <div class="row" style="text-align:left; max-width:500px; margin:auto;">
+      <div><label>Full Name *</label><input id="learnerName" type="text" placeholder="e.g. Patience Gutu"></div>
+      <div><label>Class *</label><input id="learnerClass" type="text" placeholder="e.g. Form 2A"></div>
+    </div>
+    <div class="hint" style="max-width:500px; margin:14px auto; text-align:left;">📝 <b>Instructions:</b><br>1. Answer ALL questions<br>2. Time: <b>75 Minutes</b> - Timer starts when you tap START<br>3. MCQ is marked instantly. Structured is marked by teacher.</div>
+    <button class="btn btn-primary" onclick="startExam()" style="max-width:320px; font-size:19px; padding:18px; margin-top:10px;">▶ START EXAM</button>
+    <br><br><button class="btn" style="background:#f1f3f8;" onclick="backToTopics()">← Back to Topics</button>
+  </div>
+
+  <!-- EXAM AREA -->
+  <div id="examArea" style="display:none;">
+    <div class="exam-card" style="padding:16px 20px;">
+      <div class="exam-meta"><span id="progressLabel">0 / 10 answered • 0%</span><span id="progressSubject">Computer Science • Binary Numbers</span></div>
+      <div class="track"><div id="bar"></div></div>
+    </div>
+    <form id="examForm"><div id="questionsBox"></div>
+      <div class="exam-card" style="text-align:center;"><h3>Ready to Submit?</h3><p style="color:#666; font-size:14px; margin-bottom:14px;">Check you answered all questions.</p><button type="submit" class="btn btn-primary" style="font-size:18px; padding:16px;">✅ SUBMIT EXAM</button></div>
+    </form>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultBox" class="exam-card" style="display:none; text-align:center;">
+    <h2 style="color:#0f2a5c;">🎉 Exam Submitted!</h2><br>
+    <div id="scoreDisplay" style="font-size:32px; font-weight:900; color:#0f2a5c;"></div>
+    <div id="scorePercent" style="font-size:16px; color:#666; margin:8px 0;"></div>
+    <div id="scoreFeedback" style="background:#e6f7e6; padding:14px; border-radius:12px; margin:14px 0; font-size:14px; line-height:1.6;"></div>
+    <p style="color:#666; font-size:13px;">Structured questions awaiting teacher marking.</p><br>
+    <a href="index.html" class="btn btn-green" style="display:inline-block; padding:14px 28px;">← Back to Subjects</a>
+    <a href="results.html" class="btn btn-gold" style="display:inline-block; padding:14px 28px; margin-left:8px;">View My Results →</a>
+  </div>
+
+</div></main>
+
+<footer class="main-footer">
+  <div class="footer-inner">
+    <div class="footer-left"><img src="logo.jpeg" alt="Logo" class="footer-logo" onerror="this.style.display='none'"><h3>REEKWEORTH HIGH SCHOOL</h3><p>Excellence in Education • Discipline • Hard Work</p></div>
+    <div class="footer-links"><h4>Quick Links</h4><a href="index.html">Subjects</a><a href="admin.html">Teacher Portal</a><a href="results.html">Results</a></div>
+    <div class="footer-contact"><h4>Contact</h4><p>Reekworth High School</p><p>📞 0774 512 224</p><p>✉️ info@reekworth.ac.zw</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Reekworth High School. All Rights Reserved.</p><p>Designed by <strong>Gengo Digital and Technical Solutions</strong> | +263 773 790 748</p></div>
+</footer>
+<a href="https://wa.me/263774512224" class="whatsapp-float" target="_blank">💬</a>
+
+<script src="app.js"></script>
+<script>
+var TOPICS_DB = {
+  "Computer Science": [
+    { id:"cs-binary", topic:"Binary Numbers", form:"Form 2", exams:1, totalMarks:14, available:true },
+    { id:"cs-hardware", topic:"Computer Hardware", form:"Form 1", exams:0, totalMarks:0, available:false },
+    { id:"cs-software", topic:"Software & Operating Systems", form:"Form 2", exams:0, totalMarks:0, available:false },
+    { id:"cs-networks", topic:"Networks & Internet", form:"Form 3", exams:0, totalMarks:0, available:false }
+  ],
+  "Physics": [{ id:"phy-forces", topic:"Forces & Motion", form:"Form 2", exams:0, totalMarks:0, available:false }, { id:"phy-electricity", topic:"Electricity", form:"Form 3", exams:0, totalMarks:0, available:false }],
+  "Agriculture": [{ id:"agr-crops", topic:"Crop Production", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "Geography": [{ id:"geo-maps", topic:"Map Work", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "History": [{ id:"his-zim", topic:"Zimbabwe History", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "English": [{ id:"eng-comp", topic:"Comprehension", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "FRS": [{ id:"frs-family", topic:"Family & Religion", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "Heritage Studies": [{ id:"her-culture", topic:"Culture & Identity", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "Accounts": [{ id:"acc-books", topic:"Bookkeeping", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "Business Studies": [{ id:"bus-marketing", topic:"Marketing", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "Economics": [{ id:"eco-demand", topic:"Demand & Supply", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "Travel & Tourism": [{ id:"tour-zim", topic:"Tourism in Zimbabwe", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "Combined Science": [{ id:"sci-bio", topic:"Biology - Cells", form:"Form 2", exams:0, totalMarks:0, available:false }],
+  "Shona": [{ id:"shona-tsika", topic:"Tsika & Literature", form:"Form 2", exams:0, totalMarks:0, available:false }]
+};
+var examQuestions = [
+  { q:"What is the binary equivalent of denary 45?", type:"mcq", options:["101101","101011","101111","110101"], correct:"A", marks:1, feedback:"32+8+4+1 = 45, so 101101" },
+  { q:"Which device is an input device?", type:"mcq", options:["Monitor","Printer","Keyboard","Speaker"], correct:"C", marks:1, feedback:"Keyboard is input" },
+  { q:"What does CPU stand for?", type:"mcq", options:["Central Processing Unit","Computer Personal Unit","Central Program Unit","Control Processing Unit"], correct:"A", marks:1, feedback:"CPU = Central Processing Unit" },
+  { q:"Which is a storage device?", type:"mcq", options:["RAM","USB Flash Drive","CPU","Monitor"], correct:"B", marks:1, feedback:"USB stores data" },
+  { q:"1 Byte = how many bits?", type:"mcq", options:["4 bits","8 bits","16 bits","1024 bits"], correct:"B", marks:1, feedback:"1 Byte = 8 bits" },
+  { q:"What is denary value of binary 1101?", type:"mcq", options:["11","12","13","14"], correct:"C", marks:1, feedback:"8+4+0+1 = 13" },
+  { q:"Which software is an Operating System?", type:"mcq", options:["MS Word","Windows 11","Google Chrome","Excel"], correct:"B", marks:1, feedback:"Windows 11 is an OS" },
+  { q:"What does RAM stand for?", type:"mcq", options:["Random Access Memory","Read And Memorise","Rapid Access Machine","Run All Memory"], correct:"A", marks:1, feedback:"RAM = Random Access Memory" },
+  { q:"Which is a correct binary number?", type:"mcq", options:["1021","1010","1201","1012"], correct:"B", marks:1, feedback:"Binary only uses 0 and 1" },
+  { q:"Explain how to convert denary 45 to binary. Show working. (5 marks)", type:"structured", marks:5, feedback:"Teacher will mark" }
+];
+var currentSubject = "", currentTopic = null;
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var sub = params.get('subject');
+  if(sub){
+    var map = { "computer-science":"Computer Science","physics":"Physics","agriculture":"Agriculture","geography":"Geography","history":"History","english":"English","frs":"FRS","heritage":"Heritage Studies","accounts":"Accounts","business-studies":"Business Studies","economics":"Economics","travel-tourism":"Travel & Tourism","combined-science":"Combined Science","shona":"Shona" };
+    var full = map[sub] || sub;
+    document.getElementById('subjectSelect').value = full;
+    onSubjectChange();
+  }
+  var saved = null; try { saved = JSON.parse(localStorage.getItem('reek_user')||'null'); } catch(e){}
+  if(saved && saved.role === 'learner'){ document.getElementById('learnerName').value = saved.name || ''; document.getElementById('learnerClass').value = saved.className || ''; }
+})();
+function onSubjectChange(){
+  currentSubject = document.getElementById('subjectSelect').value;
+  if(!currentSubject){ document.getElementById('stepTopic').style.display='none'; return; }
+  document.getElementById('chosenSubjectName').textContent = currentSubject;
+  document.getElementById('stepTopic').style.display='block';
+  document.getElementById('startScreen').style.display='none';
+  renderTopics();
+  document.getElementById('stepTopic').scrollIntoView({behavior:'smooth'});
+}
+function renderTopics(){
+  var topics = TOPICS_DB[currentSubject] || [];
+  var box = document.getElementById('topicList');
+  if(topics.length===0){ box.innerHTML = '<p style="color:#666;">No topics yet for this subject. Ask your teacher to add one.</p>'; return; }
+  box.innerHTML = topics.map(function(t){
+    if(t.available){ return '<div class="topic-row"><div><b>'+t.topic+'</b><br><span style="font-size:13px; color:#666;">'+t.form+' • '+t.exams+' Exam(s) • '+t.totalMarks+' Marks • 75 Mins</span></div><button class="btn btn-green" onclick="selectTopic(\''+t.id+'\')">Start →</button></div>'; }
+    else { return '<div class="topic-row soon"><div><b>'+t.topic+'</b><br><span style="font-size:13px; color:#666;">'+t.form+' • No exam in database yet</span></div><span class="badge coming">Coming Soon</span></div>'; }
+  }).join('');
+}
+function backToSubject(){ document.getElementById('stepTopic').style.display='none'; document.getElementById('subjectSelect').value=''; document.getElementById('stepSubject').scrollIntoView({behavior:'smooth'}); }
+function backToTopics(){ document.getElementById('startScreen').style.display='none'; document.getElementById('stepTopic').style.display='block'; }
+function selectTopic(topicId){
+  var topics = TOPICS_DB[currentSubject] || [];
+  currentTopic = topics.find(function(t){ return t.id === topicId; });
+  if(!currentTopic || !currentTopic.available){ alert('No exam in database for this topic yet.'); return; }
+  document.getElementById('stepTopic').style.display='none';
+  document.getElementById('stepSubject').style.display='none';
+  document.getElementById('startScreen').style.display='block';
+  document.getElementById('examTitle').textContent = currentSubject + ' - ' + currentTopic.topic;
+  document.getElementById('examMeta').textContent = currentSubject + ' • ' + currentTopic.form + ' • ' + currentTopic.topic;
+  document.getElementById('examMarksBadge').textContent = '📋 ' + currentTopic.totalMarks + ' Marks';
+  document.getElementById('progressSubject').textContent = currentSubject + ' • ' + currentTopic.topic;
+  document.getElementById('startScreen').scrollIntoView({behavior:'smooth'});
+  renderQuestions();
+}
+function renderQuestions(){
+  var qb = document.getElementById('questionsBox');
+  qb.innerHTML = examQuestions.map(function(item, i){
+    var html = '<div class="q-card"><div class="q-title">Q'+(i+1)+'. '+item.q+' <span class="badge">'+item.marks+' Mark'+(item.marks>1?'s':'')+'</span></div>';
+    if(item.type === 'mcq'){
+      var letters = ['A','B','C','D'];
+      item.options.forEach(function(opt, oi){
+        html += '<label class="option-label"><span class="opt-text"><span class="opt-letter">'+letters[oi]+')</span> '+opt+'</span><input type="radio" name="q'+i+'" value="'+letters[oi]+'" onchange="updateProgress()"></label>';
+      });
+    } else {
+      html += '<textarea class="q-textarea" name="q'+i+'" placeholder="Write your answer here... Show working, explain steps..." oninput="updateProgress()"></textarea><p style="font-size:12px; color:#856404; margin-top:8px;">⏳ Teacher will mark this. Max '+item.marks+' marks.</p>';
+    }
+    return html + '</div>';
+  }).join('');
+  updateProgress();
+}
+function updateProgress(){
+  var total = examQuestions.length, answered = 0;
+  examQuestions.forEach(function(item, i){
+    if(item.type === 'mcq'){ if(document.querySelector('input[name="q'+i+'"]:checked')) answered++; }
+    else { var t = document.querySelector('textarea[name="q'+i+'"]'); if(t && t.value.trim().length > 3) answered++; }
+  });
+  var pct = Math.round((answered/total)*100);
+  var bar = document.getElementById('bar');
+  var label = document.getElementById('progressLabel');
+  if(bar) bar.style.width = pct + '%';
+  if(label) label.textContent = answered + ' / ' + total + ' answered • ' + pct + '%';
+}
+var timeLeft = 75 * 60, countdown = null;
+function startExam(){
+  var name = document.getElementById('learnerName').value.trim();
+  var cls = document.getElementById('learnerClass').value.trim();
+  if(!name || !cls){ alert('Enter Full Name and Class first'); return; }
+  document.getElementById('startScreen').style.display='none';
+  document.getElementById('examArea').style.display='block';
+  document.getElementById('timerBox').style.display='block';
+  document.getElementById('examArea').scrollIntoView({behavior:'smooth'});
+  var timerEl = document.getElementById('timer');
+  countdown = setInterval(function(){
+    var m = Math.floor(timeLeft/60), s = timeLeft % 60;
+    if(s<10) s="0"+s; if(m<10) m="0"+m;
+    timerEl.textContent = m+":"+s;
+    if(timeLeft<=300) document.getElementById('timerBox').style.background='#c1272d';
+    if(timeLeft<=0){ clearInterval(countdown); alert("⏰ TIME UP! Submitting now."); document.getElementById('examForm').dispatchEvent(new Event('submit')); }
+    timeLeft--;
+  }, 1000);
+}
+document.getElementById('examForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('learnerName').value.trim();
+  var cls = document.getElementById('learnerClass').value.trim();
+  if(countdown) clearInterval(countdown);
+  document.getElementById('timerBox').style.display='none';
+  var mcqScore=0, mcqTotal=0, structuredTotal=0, structuredAnswers=[], feedbackList=[];
+  examQuestions.forEach(function(item,i){
+    if(item.type==='mcq'){ mcqTotal+=item.marks; var sel=document.querySelector('input[name="q'+i+'"]:checked'); var ans=sel?sel.value:''; if(ans===item.correct) mcqScore+=item.marks; else feedbackList.push('Q'+(i+1)+': Correct was '+item.correct+' - '+item.feedback); }
+    else { structuredTotal+=item.marks; var txt=document.querySelector('textarea[name="q'+i+'"]').value; structuredAnswers.push({q:item.q, ans: txt||'(No answer)', max:item.marks}); }
+  });
+  var total = mcqTotal + structuredTotal;
+  var attempts = JSON.parse(localStorage.getItem('reek_attempts')||'[]');
+  attempts.push({ id:Date.now(), examId: currentTopic?currentTopic.id:'demo', examTitle: currentSubject+' - '+(currentTopic?currentTopic.topic:''), name:name, className:cls, mcq:mcqScore, mcqTotal:mcqTotal, structuredTotal:structuredTotal, teacherScore:'', comment:'', released:false, date:new Date().toLocaleString(), structured:structuredAnswers });
+  localStorage.setItem('reek_attempts', JSON.stringify(attempts));
+  document.getElementById('examArea').style.display='none';
+  document.getElementById('resultBox').style.display='block';
+  document.getElementById('scoreDisplay').textContent = 'MCQ Score: '+mcqScore+' / '+mcqTotal;
+  document.getElementById('scorePercent').textContent = 'Total Exam: '+total+' Marks • Structured ('+structuredTotal+' marks) awaiting teacher';
+  document.getElementById('scoreFeedback').innerHTML = '<b>Feedback:</b><br>' + (feedbackList.length?feedbackList.join('<br>'):'Excellent! All MCQ correct! 🎉');
+  document.getElementById('resultBox').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>

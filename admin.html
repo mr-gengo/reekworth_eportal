@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher Portal | REEKWEORTH Exam Portal</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js"></script>
+<style>
+ 
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, Helvetica, sans-serif; }
+
+body { background:#f4f6fb; color:#222; overflow-x:hidden; }
+a { text-decoration:none; }
+@keyframes fadeDown { from { opacity:0; transform:translateY(-15px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes floatPulse { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+.animate-down { animation:fadeDown .6s ease both; }
+.animate-up { animation:fadeUp .7s ease both; }
+.topbar { background:#0a1a3a; color:#fff; display:flex; justify-content:space-between; padding:9px 5%; font-size:13px; flex-wrap:wrap; gap:5px; }
+.topbar a { color:#ffcc00; font-weight:bold; }
+.main-header { background:#fff; box-shadow:0 2px 12px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
+.header-inner { max-width:1100px; margin:auto; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.logo-area { display:flex; align-items:center; gap:12px; }
+.school-logo { width:62px; height:62px; object-fit:cover; border-radius:50%; border:3px solid #ffcc00; background:#fff; animation:floatPulse 3s ease-in-out infinite; }
+.logo-fallback { width:62px; height:62px; background:#0f2a5c; color:#ffcc00; border-radius:50%; display:none; align-items:center; justify-content:center; font-size:28px; font-weight:900; border:3px solid #ffcc00; }
+.school-name h1 { font-size:22px; color:#0f2a5c; line-height:1.1; }
+.school-name p { font-size:13px; color:#00a99d; font-weight:bold; margin-top:2px; }
+.main-nav { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+.main-nav a { color:#0f2a5c; font-weight:bold; font-size:14px; padding:6px 2px; }
+.main-nav a:hover { color:#00a99d; }
+.main-nav a.active { color:#00a99d; border-bottom:2px solid #00a99d; }
+.btn-login { background:#0f2a5c !important; color:#fff !important; padding:10px 18px !important; border-radius:25px; }
+.container { max-width:1100px; margin:auto; padding:26px 20px; }
+.page-title { color:#0f2a5c; font-size:24px; margin-bottom:6px; }
+.page-sub { color:#666; font-size:14px; margin-bottom:18px; }
+.card { background:#fff; border-radius:16px; padding:20px; box-shadow:0 3px 14px rgba(0,0,0,.06); margin-bottom:18px; }
+.card h3 { color:#0f2a5c; margin-bottom:12px; font-size:18px; }
+.card h4 { color:#0f2a5c; margin:14px 0 8px; }
+label { display:block; font-size:13px; font-weight:bold; color:#333; margin:12px 0 6px; }
+input, select, textarea { width:100%; padding:12px 14px; border:2px solid #e5e9f2; border-radius:12px; font-size:15px; outline:none; background:#fff; }
+input:focus, select:focus, textarea:focus { border-color:#0f2a5c; }
+textarea { min-height:80px; resize:vertical; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+.btn { border:none; padding:13px 20px; border-radius:30px; font-weight:bold; font-size:15px; cursor:pointer; }
+.btn-primary { background:#0f2a5c; color:#fff; width:100%; box-shadow:0 6px 18px rgba(15,42,92,.25); }
+.btn-green { background:#00a99d; color:#fff; }
+.btn-gold { background:#ffcc00; color:#0f2a5c; }
+.btn-red { background:#ffebee; color:#c1272d; padding:8px 14px; font-size:13px; border-radius:20px; }
+.btn:active { transform:scale(.97); }
+.q-item { border:1px solid #eef1f8; border-radius:12px; padding:14px; margin-bottom:12px; background:#fbfcff; }
+.q-item b { color:#0f2a5c; }
+.q-meta { font-size:12px; color:#666; margin-top:4px; }
+.exam-list-item { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid #eee; padding:12px 0; }
+.exam-list-item:last-child { border-bottom:none; }
+.badge { background:#e6f7e6; color:#1a7a1a; font-size:12px; font-weight:bold; padding:5px 11px; border-radius:20px; display:inline-block; }
+.badge.coming { background:#fff3cd; color:#856404; }
+.hint { background:#fff8e1; border-left:4px solid #ffcc00; padding:12px 14px; border-radius:8px; font-size:13px; color:#555; line-height:1.6; margin-top:12px; }
+.login-box { max-width:420px; margin:30px auto; text-align:center; }
+.login-box .icon { font-size:48px; margin-bottom:10px; }
+.main-footer { background:#0a1a3a; color:#fff; margin-top:30px; }
+.footer-inner { max-width:1100px; margin:auto; padding:30px 20px; display:grid; grid-template-columns:2fr 1fr 1fr; gap:22px; }
+.footer-logo { width:52px; height:52px; border-radius:50%; object-fit:cover; background:#fff; padding:2px; border:2px solid #ffcc00; }
+.footer-left h3 { margin:10px 0 4px; color:#ffcc00; font-size:16px; }
+.footer-left p, .footer-contact p { font-size:13px; color:#cbd5e1; line-height:1.7; }
+.footer-links h4, .footer-contact h4 { margin-bottom:11px; }
+.footer-links a { display:block; color:#cbd5e1; font-size:13px; margin-bottom:8px; }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.15); text-align:center; padding:16px 20px; font-size:13px; line-height:1.7; }
+.footer-bottom strong { color:#ffcc00; }
+.whatsapp-float { position:fixed; bottom:18px; right:18px; background:#25D366; color:#fff; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; box-shadow:0 6px 18px rgba(0,0,0,.25); z-index:999; animation:floatPulse 2.5s infinite; }
+@media (max-width:650px) {
+  .topbar { justify-content:center; text-align:center; font-size:12px; }
+  .header-inner { justify-content:center; text-align:center; }
+  .logo-area { flex-direction:column; text-align:center; gap:6px; }
+  .school-name h1 { font-size:19px; }
+  .main-nav { justify-content:center; width:100%; gap:12px; border-top:1px solid #eee; padding-top:10px; }
+  .container { padding:20px 14px; }
+  .row, .row3 { grid-template-columns:1fr; }
+  .footer-inner { grid-template-columns:1fr; text-align:center; }
+  .footer-left, .footer-links, .footer-contact { display:flex; flex-direction:column; align-items:center; }
+}
+
+</style>
+
+</head>
+<body data-page="admin">
+
+<div class="topbar animate-down">
+  <span>📍 Reekworth High School</span>
+  <span>📞 <a href="tel:+263774512224">0774 512 224</a> &nbsp; | &nbsp; ✉️ info@reekworth.ac.zw</span>
+</div>
+
+<header class="main-header animate-down">
+  <div class="header-inner">
+    <div class="logo-area">
+      <img src="logo.jpeg" alt="Reekworth High School Logo" class="school-logo" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex'">
+
+      <div id="logo-fallback" class="logo-fallback">R</div>
+      <div class="school-name">
+        <h1>REEKWEORTH HIGH SCHOOL</h1>
+        <p>Teacher Portal • Create Exams</p>
+      </div>
+    </div>
+  <nav class="main-nav">
+  <a href="index.html">Subjects</a>
+  <a href="admin.html" class="active">Teacher</a>
+  <a href="results.html">Results</a>
+  <a href="login.html" class="btn-login">Login</a>
+</nav>
+  </div>
+</header>
+
+<main class="container" id="app">
+
+  <!-- LOGIN -->
+  <div id="loginBox" class="card login-box animate-up">
+    <div class="icon">👩🏽‍🏫</div>
+    <h2 class="page-title">Teacher Login</h2>
+    <p class="page-sub">Only teachers can create exams. Learners go to Subjects page.</p>
+    <label style="text-align:left;">Teacher Password</label>
+    <input type="password" id="adminPass" placeholder="Enter teacher password">
+    <br><br>
+    <button class="btn btn-primary" onclick="doLogin()">Login →</button>
+    <div class="hint">Demo password: <b>reekworth2026</b><br>Change it in Vercel: ADMIN_PASSWORD</div>
+  </div>
+
+  <!-- DASHBOARD - HIDDEN UNTIL LOGIN -->
+  <div id="dashboard" style="display:none;">
+    <h2 class="page-title animate-up">Welcome, Teacher 👋</h2>
+    <p class="page-sub">Create a new exam, add questions, then share link with learners.</p>
+
+    <!-- CREATE EXAM -->
+    <div class="card animate-up">
+      <h3>1. Create New Exam</h3>
+      <div class="row">
+        <div><label>Subject</label>
+          <select id="examSubject">
+            <option value="Computer Science">Computer Science</option>
+            <option value="Physics">Physics</option>
+            <option value="Agriculture">Agriculture</option>
+            <option value="Geography">Geography</option>
+            <option value="History">History</option>
+            <option value="English">English</option>
+            <option value="FRS">FRS</option>
+            <option value="Heritage Studies">Heritage Studies</option>
+            <option value="Accounts">Accounts</option>
+            <option value="Business Studies">Business Studies</option>
+            <option value="Economics">Economics</option>
+            <option value="Travel & Tourism">Travel & Tourism</option>
+            <option value="Combined Science">Combined Science</option>
+            <option value="Shona">Shona</option>
+          </select>
+        </div>
+        <div><label>Form / Class</label>
+          <select id="examForm"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select>
+        </div>
+      </div>
+      <label>Exam Title</label>
+      <input id="examTitle" placeholder="e.g. Form 2 Computer Science Quiz 1 - Binary Numbers">
+      <div class="row3">
+        <div><label>Duration (minutes)</label><input type="number" id="examTime" value="25"></div>
+        <div><label>Total Marks</label><input type="number" id="examMarks" value="25"></div>
+        <div><label>Teacher Name</label><input id="teacherName" placeholder="e.g. Mr Gengo"></div>
+      </div>
+      <br>
+      <button class="btn btn-green" style="width:100%;" onclick="createExam()">+ Create Exam</button>
+    </div>
+
+    <!-- ADD QUESTION -->
+    <div class="card animate-up">
+      <h3>2. Add Question</h3>
+      <label>Select Exam</label>
+      <select id="selectExam"><option value="">-- First create an exam above --</option></select>
+      <div class="row">
+        <div><label>Question Type</label>
+          <select id="qType" onchange="toggleQType()">
+            <option value="mcq">MCQ - Auto Marked</option>
+            <option value="short">Short Answer - Teacher Marks</option>
+            <option value="structured">Structured - Teacher Marks</option>
+          </select>
+        </div>
+        <div><label>Marks</label><input type="number" id="qMarks" value="1"></div>
+      </div>
+      <label>Question</label>
+      <textarea id="qText" placeholder="e.g. What is the binary equivalent of denary 45?"></textarea>
+      <div id="mcqBox">
+        <label>Option A (Correct one will be selected below)</label><input id="optA" placeholder="101101">
+        <label>Option B</label><input id="optB" placeholder="101011">
+        <label>Option C</label><input id="optC" placeholder="101111">
+        <label>Option D</label><input id="optD" placeholder="110101">
+        <label>Correct Answer</label>
+        <select id="correctAns"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+      </div>
+      <div id="teacherBox" style="display:none;">
+        <label>Expected Answer / Marking Guide (for teacher only)</label>
+        <textarea id="markGuide" placeholder="e.g. 32+8+4+1 = 45, so 101101. Give 1 mark for method, 1 for answer."></textarea>
+      </div>
+      <label>Feedback / Comment for learner after marking</label>
+      <input id="qFeedback" placeholder="e.g. Well done! 32+8+4+1 = 45">
+      <br><br>
+      <button class="btn btn-primary" onclick="addQuestion()">+ Add Question</button>
+    </div>
+
+    <!-- QUESTIONS LIST -->
+    <div class="card animate-up">
+      <h3>3. Questions Added <span id="qCount" class="badge">0</span></h3>
+      <div id="qList"><p style="color:#666; font-size:14px;">No questions yet. Add your first question above.</p></div>
+      <div class="hint">Tip: For Form 2 CS Quiz, add 25 questions. Total marks will auto-calculate.<br>When done, go to <a href="/results.html"><b>Results →</b></a> to mark structured questions.</div>
+    </div>
+
+    <!-- EXAMS LIST -->
+    <div class="card animate-up">
+      <h3>Your Exams</h3>
+      <div id="examList"><p style="color:#666; font-size:14px;">No exams yet.</p></div>
+    </div>
+  </div>
+</main>
+
+<footer class="main-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <img src="/logo.jpeg" alt="Logo" class="footer-logo" onerror="this.style.display='none'">
+      <h3>REEKWEORTH HIGH SCHOOL</h3>
+      <p>Excellence in Education • Discipline • Hard Work</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="/">Subjects</a>
+      <a href="/admin.html">Teacher Portal</a>
+      <a href="/results.html">Results</a>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>Reekworth High School</p>
+      <p>📞 0774 512 224</p>
+      <p>✉️ info@reekworth.ac.zw</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Reekworth High School. All Rights Reserved.</p>
+    <p>Designed by <strong>Gengo Digital and Technical Solutions</strong> | +263 773 790 748</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/263774512224" class="whatsapp-float" target="_blank">💬</a>
+
+<script>
+var exams = JSON.parse(localStorage.getItem('reek_exams') || '[]');
+var questions = JSON.parse(localStorage.getItem('reek_questions') || '[]');
+function doLogin(){
+  var p = document.getElementById('adminPass').value;
+  if(p === 'reekworth2026'){ document.getElementById('loginBox').style.display='none'; document.getElementById('dashboard').style.display='block'; renderAll(); }
+  else alert('Wrong password. Demo: reekworth2026');
+}
+function toggleQType(){
+  var t = document.getElementById('qType').value;
+  document.getElementById('mcqBox').style.display = t === 'mcq' ? 'block' : 'none';
+  document.getElementById('teacherBox').style.display = t === 'mcq' ? 'none' : 'block';
+}
+function createExam(){
+  var title = document.getElementById('examTitle').value.trim();
+  if(!title){ alert('Enter exam title'); return; }
+  var exam = { id: Date.now(), subject: document.getElementById('examSubject').value, form: document.getElementById('examForm').value, title: title, time: document.getElementById('examTime').value, marks: document.getElementById('examMarks').value, teacher: document.getElementById('teacherName').value };
+  exams.push(exam); localStorage.setItem('reek_exams', JSON.stringify(exams));
+  document.getElementById('examTitle').value='';
+  renderAll(); alert('Exam created! Now add questions.');
+}
+function addQuestion(){
+  var examId = document.getElementById('selectExam').value;
+  if(!examId){ alert('Select an exam first'); return; }
+  var qText = document.getElementById('qText').value.trim();
+  if(!qText){ alert('Enter question'); return; }
+  var type = document.getElementById('qType').value;
+  var q = { id: Date.now(), examId: examId, type: type, marks: document.getElementById('qMarks').value, text: qText, feedback: document.getElementById('qFeedback').value };
+  if(type === 'mcq'){ q.optA=document.getElementById('optA').value; q.optB=document.getElementById('optB').value; q.optC=document.getElementById('optC').value; q.optD=document.getElementById('optD').value; q.correct=document.getElementById('correctAns').value; }
+  else { q.guide=document.getElementById('markGuide').value; }
+  questions.push(q); localStorage.setItem('reek_questions', JSON.stringify(questions));
+  document.getElementById('qText').value=''; document.getElementById('qFeedback').value='';
+  renderAll();
+}
+function deleteQ(id){ questions = questions.filter(function(q){ return q.id != id; }); localStorage.setItem('reek_questions', JSON.stringify(questions)); renderAll(); }
+function renderAll(){
+  var sel = document.getElementById('selectExam'); sel.innerHTML = '<option value="">-- Select Exam --</option>';
+  exams.forEach(function(e){ sel.innerHTML += '<option value="'+e.id+'">'+e.form+' - '+e.title+'</option>'; });
+  var el = document.getElementById('examList');
+  if(exams.length===0) el.innerHTML='<p style="color:#666; font-size:14px;">No exams yet.</p>';
+  else el.innerHTML = exams.map(function(e){ var count = questions.filter(function(q){ return q.examId == e.id; }).length; return '<div class="exam-list-item"><div><b>'+e.title+'</b><br><span style="font-size:13px;color:#666;">'+e.subject+' • '+e.form+' • '+e.time+' mins • '+count+' questions</span></div><span class="badge">'+count+' Qs</span></div>'; }).join('');
+  var ql = document.getElementById('qList');
+  document.getElementById('qCount').textContent = questions.length;
+  if(questions.length===0) ql.innerHTML='<p style="color:#666; font-size:14px;">No questions yet.</p>';
+  else ql.innerHTML = questions.map(function(q,i){ return '<div class="q-item"><b>Q'+(i+1)+'. '+q.text+'</b><div class="q-meta">Type: '+q.type.toUpperCase()+' • '+q.marks+' mark(s) '+(q.correct ? '• Correct: '+q.correct : '')+'</div><br><button class="btn btn-red" onclick="deleteQ('+q.id+')">Delete</button></div>'; }).join('');
+}
+</script>
+</body>
+</html>
